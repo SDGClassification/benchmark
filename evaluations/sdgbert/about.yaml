@@ -1,0 +1,23 @@
+name: sdgBERT
+about: |
+  sdgBERT (previously named "sdg-classification-bert") is a text classification
+  model for the SDGs, made by fine-tuning bert-base-uncased on the OSDG
+  Community Dataset (OSDG-CD) version 2023.10. It was developed as part of
+  academic research at Deakin University and is published on Hugging Face under
+  the MIT license.
+
+  The model supports SDGs 1 to 16 only and assigns one SDG per text. For the
+  benchmark evaluation, each text gets the SDG with the highest probability,
+  with no threshold. Because SDG 17 is never predicted, all SDG 17 texts are
+  classified as not addressing SDG 17. The model revision used is
+  520e28ca97f2882500d2dc14e34a668c8e3708ce; see [classify.py](classify.py).
+
+  Note: most benchmark texts come from the OSDG Community Dataset, which
+  sdgBERT was trained on. Some benchmark texts may therefore have been seen in
+  training.
+
+  Citation: Sadick, A.-M., Hasan, A. and Ahiaga-Dagbui, D.D. (2026), "Modeling
+  sustainability discourse in the construction industry: A deep-learning
+  approach". Journal of Construction Engineering and Management, 152(4).
+  https://doi.org/10.1061/JCEMD4.COENG-16205
+url: https://huggingface.co/sadickam/sdgBERT
