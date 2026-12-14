@@ -264,3 +264,41 @@ We especially thank our annotators for making this project possible.
 We used the fantastic [OSDG Community Dataset](https://zenodo.org/doi/10.5281/zenodo.5550237) for selecting texts to include in our benchmarking dataset. The OSDG Community Dataset has been created by 1,400+ volunteers and is available under a CC-BY 4.0 license.
 
 Citation: OSDG, UNDP IICPSD SDG AI Lab, & PPMI. (2024). OSDG Community Dataset (OSDG-CD) (Version 2024.01) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.10579179
+
+## Correction to three benchmark texts
+
+Three texts in [benchmark.csv](https://github.com/SDGClassification/benchmark/blob/main/benchmark.csv) contain errors that we introduced when preparing the file:
+
+| id | SDG | Error | Correct text |
+|---|---|---|---|
+| `563b891` | 9 | "colemploymentation" (from a find-and-replace of "labor" by "employment") | "collaboration" |
+| `604c77c` | 11 | "potentiaI" (capital I) | "potential" |
+| `01ce0e9` | 7 | "in each county" | "in each country" |
+
+All three have the label FALSE, and the labels are unchanged. The panel annotated the texts before these errors were introduced.
+
+### Corrected texts
+[benchmark_texts_corrected.csv](https://github.com/SDGClassification/benchmark/blob/main/benchmark_texts_corrected.csv) contains the corrected texts. For every text it also gives the original excerpt from the OSDG Community Dataset (release 2024.01), next to the benchmark text. Of the 1,251 benchmark texts, 151 differ from the OSDG excerpt: 147 through typographical corrections by the panel, 4 through content edits made to settle a split vote. Each edit is described in the file. The file also lists the 449 texts the panel did not decide, without a label and with vote counts. To score only the benchmark texts, keep the rows with `status == "decided"`.
+
+### Effect on the leaderboard
+All results were obtained on the texts with the errors. Without the three rows, every system's average accuracy changes by at most 0.17 percentage points. The order changes only among three systems that are within 0.1 point of each other: Mixtral 8x7B, Gemini 2.5 Flash and Claude 4 Sonnet. Every system answered the SDG 7 text correctly. We re-ran two systems on the corrected texts, the fine-tuned Llama-3-70B-SDG and untuned Llama 3 70B, and neither changed any answer.
+
+| System | All 1,251 rows | Without the 3 rows |
+|---|---|---|
+| SDG Prospector | 87.8 | 87.9 |
+| GPT-4o | 87.2 | 87.4 |
+| DeepSeek-V3 | 86.9 | 87.1 |
+| Llama 3 | 85.8 | 85.9 |
+| GPT-4 Turbo | 85.4 | 85.5 |
+| Mixtral 8x7B | 84.8 | 84.9 |
+| Gemini 2.5 Flash | 84.8 | 84.9 |
+| Claude 4 Sonnet | 84.8 | 84.9 |
+| Llama 2 | 83.0 | 83.2 |
+| text2sdg | 83.0 | 83.0 |
+| Global Goals Directory | 81.0 | 81.1 |
+| GPT-3.5 | 80.2 | 80.3 |
+| Aurora | 79.2 | 79.4 |
+| SDG Mapper | 77.3 | 77.3 |
+| OSDG | 69.7 | 69.7 |
+
+The leaderboard keeps the original scores. Several of the generative models (GPT-3.5, GPT-4 Turbo, Gemini 2.5 Flash preview, Claude 4 Sonnet) have since been retired by their providers, so they cannot be re-run on the corrected texts. If you have used the benchmark texts, please check whether these three rows affect your results.
